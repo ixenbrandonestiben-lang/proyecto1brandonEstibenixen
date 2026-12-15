@@ -2,7 +2,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from proyecto import agregar_elemento, buscar_elementos, cargar_datos, eliminar_elemento, filtrar_tipo, guardar_datos
+from proyecto import (
+    actualizar_elemento,
+    agregar_elemento,
+    buscar_elementos,
+    cargar_datos,
+    eliminar_elemento,
+    filtrar_tipo,
+    guardar_datos,
+)
 
 
 class InventarioTests(unittest.TestCase):
@@ -24,6 +32,8 @@ class InventarioTests(unittest.TestCase):
         datos = agregar_elemento(datos, "Música", "Canción", "Artista", "Pop", 7)
         self.assertEqual(len(buscar_elementos(datos, "autor", "MÁRQUEZ")), 1)
         self.assertEqual(len(filtrar_tipo(datos, "Libro")), 1)
+        datos = actualizar_elemento(datos, 1, "titulo", "Cien años de soledad")
+        self.assertEqual(datos[0]["titulo"], "Cien años de soledad")
         self.assertEqual(len(eliminar_elemento(datos, 1)), 1)
 
     def test_rejects_bad_data(self):

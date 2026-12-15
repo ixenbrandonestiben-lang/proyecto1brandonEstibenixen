@@ -1,6 +1,6 @@
 # Inventario de colecciones
 
-Aplicación de consola para organizar libros, películas y música. Permite agregar, listar, buscar, filtrar y eliminar registros; persiste los datos en `inventario.json`.
+Aplicación de consola para organizar libros, películas y música. Permite agregar, listar, buscar, filtrar, editar y eliminar registros; persiste los datos en `inventario.json`.
 
 ## Requisitos
 
